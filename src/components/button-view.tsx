@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { Linking, Text as RNText, ScrollView, TouchableOpacity, View } from 'react-native';
 
 import LookupComponent from './lookup-component';
-import { BORDER_COLOR, Text } from './themed-text';
+import { BORDER_COLOR, HEADING_MAX_FONT_SCALE, Text, TITLE_MAX_FONT_SCALE } from './themed-text';
 
 type Screen = 'home' | 'quanti' | 'quanti2k' | 'legio' | 'about';
 
-const BUTTON = `my-2.5 h-[100px] w-full max-w-[300px] items-center justify-center rounded-[20px] border-2 ${BORDER_COLOR}`;
+const BUTTON = `my-2.5 min-h-[100px] w-full max-w-[300px] items-center justify-center rounded-[20px] border-2 ${BORDER_COLOR}`;
 const BUTTON_TEXT = 'text-center text-2xl';
 
 type NavButtonProps = {
@@ -19,7 +19,7 @@ type NavButtonProps = {
 function NavButton({ testID, label, onPress }: NavButtonProps) {
   return (
     <TouchableOpacity testID={testID} onPress={onPress} className={BUTTON}>
-      <Text className={BUTTON_TEXT}>{label}</Text>
+      <Text className={BUTTON_TEXT} maxFontSizeMultiplier={HEADING_MAX_FONT_SCALE}>{label}</Text>
     </TouchableOpacity>
   );
 }
@@ -54,24 +54,28 @@ function About(): React.JSX.Element {
   );
 }
 
-// Header at the top, the current screen filling (and scrolling within) the
-// middle, and on test/about screens a Back button pinned to the bottom.
+// The current screen scrolls under the header (so large text never hides the content),
+// and on test/about screens a Back button is pinned to the bottom.
 function ButtonView() {
   const [screen, setScreen] = useState<Screen>('home');
   return (
     <View className="flex-1">
-      <View className="items-center pt-8 pb-6">
-        <Text testID="mpnl-title" className="text-5xl">MPN Lookup</Text>
-        <Text className="text-[10px]">
-          Built using Obytes Starter (create-obytes-app)
-        </Text>
-      </View>
       <ScrollView
+        // A new key per screen starts each one scrolled to the top
+        key={screen}
         testID="screen-content"
         className="flex-1"
         contentContainerClassName="items-center px-4 pb-4"
         keyboardShouldPersistTaps="handled"
       >
+        <View testID="header" className="items-center pt-8 pb-6">
+          <Text testID="mpnl-title" className="text-center text-5xl" maxFontSizeMultiplier={TITLE_MAX_FONT_SCALE}>
+            MPN Lookup
+          </Text>
+          <Text className="text-center text-[10px]">
+            Built using Obytes Starter (create-obytes-app)
+          </Text>
+        </View>
         {screen === 'home' && (
           <>
             <NavButton testID="qt-button" label="QuantiTray®" onPress={() => setScreen('quanti')} />

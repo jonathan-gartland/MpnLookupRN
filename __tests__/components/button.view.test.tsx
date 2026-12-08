@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 import { render, screen, fireEvent, within } from '@testing-library/react-native';
 
 import ButtonView from '@/components/button-view';
+import { HEADING_MAX_FONT_SCALE, TITLE_MAX_FONT_SCALE } from '@/components/themed-text';
 import { Linking, Text, TouchableOpacity } from 'react-native';
 
 describe('Home', () => {
@@ -119,5 +120,29 @@ describe('Back navigation', () => {
     expect(
       within(screen.getByTestId('screen-content')).queryByTestId('back-button'),
     ).toBeNull();
+  });
+
+  it('scrolls the header with the content so large text can\'t push the screen out of reach', () => {
+    render(<ButtonView />);
+    for (const button of ['qt-button', 'about-button']) {
+      fireEvent.press(screen.getByTestId(button));
+      const content = within(screen.getByTestId('screen-content'));
+      expect(content.getByTestId('header')).toBeOnTheScreen();
+      expect(content.getByTestId('mpnl-title')).toBeOnTheScreen();
+      fireEvent.press(screen.getByTestId('back-button'));
+    }
+    expect(within(screen.getByTestId('screen-content')).getByTestId('header')).toBeOnTheScreen();
+  });
+
+  it('caps how far the title, headings and button labels grow with the system text size', () => {
+    render(<ButtonView />);
+    expect(TITLE_MAX_FONT_SCALE).toBe(1.5);
+    expect(HEADING_MAX_FONT_SCALE).toBe(2);
+    expect(screen.getByTestId('mpnl-title')).toHaveProp('maxFontSizeMultiplier', TITLE_MAX_FONT_SCALE);
+    expect(screen.getByText('About')).toHaveProp('maxFontSizeMultiplier', HEADING_MAX_FONT_SCALE);
+    fireEvent.press(screen.getByTestId('qt-button'));
+    expect(screen.getByText('Back')).toHaveProp('maxFontSizeMultiplier', HEADING_MAX_FONT_SCALE);
+    expect(screen.getByText('QuantiTray® MPN')).toHaveProp('maxFontSizeMultiplier', HEADING_MAX_FONT_SCALE);
+    expect(screen.getByText('Positive Wells')).toHaveProp('maxFontSizeMultiplier', HEADING_MAX_FONT_SCALE);
   });
 });

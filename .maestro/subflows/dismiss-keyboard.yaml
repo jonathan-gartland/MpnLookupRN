@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: Close the number keyboard
+# iOS: the "Done" bar above the number pad (lookup-component.tsx). Android: Back closes the keyboard.
+# Tapping a label outside the inputs also works, but only while that label is on screen.
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: keyboard-done
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - pressKey: Back
