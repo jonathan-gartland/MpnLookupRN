@@ -7,13 +7,14 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   TextInput,
 
   View,
 } from 'react-native';
 
 import { getMpn } from '@/util/mpn.lookup';
+
+import { Text, TEXT_COLOR } from './themed-text';
 
 // The iOS number pad has no return key, so a "Done" bar above it closes the keyboard
 const KEYBOARD_DONE_ID = 'mpn-keyboard-done';
@@ -30,6 +31,7 @@ type HeadingProps = {
 // next to it (tapping "0" and typing 10 would otherwise give 100 or 010)
 const NumberInput: React.FC<TextInputProps> = props => (
   <TextInput
+    className={TEXT_COLOR}
     keyboardType="numeric"
     selectTextOnFocus
     inputAccessoryViewID={Platform.OS === 'ios' ? KEYBOARD_DONE_ID : undefined}

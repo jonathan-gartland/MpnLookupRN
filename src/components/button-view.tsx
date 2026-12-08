@@ -1,13 +1,14 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Linking, Text as RNText, ScrollView, TouchableOpacity, View } from 'react-native';
 
 import LookupComponent from './lookup-component';
+import { BORDER_COLOR, Text } from './themed-text';
 
 type Screen = 'home' | 'quanti' | 'quanti2k' | 'legio' | 'about';
 
-const BUTTON = 'my-2.5 h-[100px] w-full max-w-[300px] items-center justify-center rounded-[20px] border-2 border-black';
-const BUTTON_TEXT = 'text-center text-2xl text-[#0A0A0A]';
+const BUTTON = `my-2.5 h-[100px] w-full max-w-[300px] items-center justify-center rounded-[20px] border-2 ${BORDER_COLOR}`;
+const BUTTON_TEXT = 'text-center text-2xl';
 
 type NavButtonProps = {
   testID: string;
@@ -26,7 +27,7 @@ function NavButton({ testID, label, onPress }: NavButtonProps) {
 function About(): React.JSX.Element {
   return (
     <View className="items-center p-2.5">
-      <Text className="mb-2.5 border-b-2 border-black text-center text-lg">
+      <Text className={`mb-2.5 border-b-2 ${BORDER_COLOR} text-center text-lg`}>
         How to use the App
       </Text>
       <Text className="py-[15px]">
@@ -42,13 +43,13 @@ function About(): React.JSX.Element {
         If a confidence range exists, it will be shown.
       </Text>
       <Text className="py-[15px]">Have Fun!</Text>
-      <Text
-        className="mt-2.5 py-[15px] text-blue-600 underline"
+      <RNText
+        className="mt-2.5 py-[15px] text-blue-600 underline dark:text-blue-400"
         onPress={() =>
           Linking.openURL('https://www.npmjs.com/package/mpn-lookup')}
       >
         click here for more info
-      </Text>
+      </RNText>
     </View>
   );
 }
