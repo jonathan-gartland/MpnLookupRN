@@ -14,7 +14,7 @@ import {
 
 import { getMpn } from '@/util/mpn.lookup';
 
-import { Text, TEXT_COLOR } from './themed-text';
+import { HEADING_MAX_FONT_SCALE, Text, TEXT_COLOR } from './themed-text';
 
 // The iOS number pad has no return key, so a "Done" bar above it closes the keyboard
 const KEYBOARD_DONE_ID = 'mpn-keyboard-done';
@@ -60,8 +60,8 @@ const KeyboardDoneBar: React.FC = () =>
 const Heading: React.FC<HeadingProps> = ({ title }) => {
   return (
     <View>
-      <Text style={styles.header}>{title}</Text>
-      <Text style={styles.subHeader}>Positive Wells</Text>
+      <Text style={styles.header} maxFontSizeMultiplier={HEADING_MAX_FONT_SCALE}>{title}</Text>
+      <Text style={styles.subHeader} maxFontSizeMultiplier={HEADING_MAX_FONT_SCALE}>Positive Wells</Text>
     </View>
   );
 };
