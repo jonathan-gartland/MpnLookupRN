@@ -1,7 +1,7 @@
 import React from "react";
 import "@testing-library/jest-dom";
 import { render, screen, fireEvent } from "@testing-library/react-native";
-import { Keyboard } from "react-native";
+import { Keyboard, Platform } from "react-native";
 import LookupComponent from "@/components/lookup-component";
 
 describe("LookupComponent", () => {
@@ -29,27 +29,49 @@ describe("LookupComponent", () => {
     // expect(largeInput).toHaveValue("10");
     // expect(smallInput).toHaveValue("5");
   });
-  //
   it("renders Legiolert inputs and calculates MPN", () => {
-    const { debug } =
     render(<LookupComponent testtype="legio" />);
-    // debug();
-    const largeInput = screen.getByTestId(/legio-large/i);
-    const smallInput = screen.getByTestId(/legio-small/i);
-
-
-    fireEvent.changeText(largeInput, { target: { value: "2" } });
-    fireEvent.changeText(smallInput, { target: { value: "5" } });
-
-    // debug();
-    // debug(largeInput);
-    // debug(smallInput);
-    // debug();
-    expect(screen.getByText(/MPN:/i)).toBeOnTheScreen();
+    // changeText takes the typed string; passing an event-like object made the count NaN
+    fireEvent.changeText(screen.getByTestId("legio-large"), "5");
+    fireEvent.changeText(screen.getByTestId("legio-small"), "5");
     expect(screen.getByText(/Legiolert/i)).toBeOnTheScreen();
+    expect(screen.getByText("MPN: 19.4")).toBeOnTheScreen();
+  });
+});
 
-    expect(largeInput).toBeOnTheScreen();
-    expect(smallInput).toBeOnTheScreen();
+describe("LookupComponent test type", () => {
+  const HEADINGS = {
+    quanti: "QuantiTray® MPN",
+    quanti2k: "QuantiTray2000® MPN",
+    legio: "Legiolert MPN",
+  };
+
+  it.each(Object.keys(HEADINGS))("shows only the %s calculator", (testtype) => {
+    render(<LookupComponent testtype={testtype} />);
+    for (const [type, heading] of Object.entries(HEADINGS)) {
+      if (type === testtype)
+        expect(screen.getByText(heading)).toBeOnTheScreen();
+      else
+        expect(screen.queryByText(heading)).toBeNull();
+    }
+  });
+});
+
+describe("LookupComponent out-of-range counts", () => {
+  it("hides the QuantiTray result when the count has no MPN", () => {
+    render(<LookupComponent testtype="quanti" />);
+    expect(screen.getByTestId("qt-mpn-number")).toBeOnTheScreen();
+    fireEvent.changeText(screen.getByTestId("qt-input"), "55");
+    expect(screen.queryByTestId("qt-mpn-number")).toBeNull();
+    expect(screen.queryByText("95% Confidence")).toBeNull();
+  });
+
+  it("hides the QuantiTray 2000 result when the counts have no MPN", () => {
+    render(<LookupComponent testtype="quanti2k" />);
+    expect(screen.getByTestId("qt2k-mpn-number")).toBeOnTheScreen();
+    fireEvent.changeText(screen.getByTestId("qt2k-large"), "55");
+    expect(screen.queryByTestId("qt2k-mpn-number")).toBeNull();
+    expect(screen.queryByText("95% Confidence")).toBeNull();
   });
 });
 
@@ -61,7 +83,8 @@ describe("LookupComponent keyboard handling", () => {
   });
 
   afterEach(() => {
-    dismissSpy.mockRestore();
+    // Restores the Keyboard.dismiss spy and any replaced Platform.OS
+    jest.restoreAllMocks();
   });
 
   it("selects the current count on focus so typing replaces it", () => {
@@ -84,6 +107,18 @@ describe("LookupComponent keyboard handling", () => {
     render(<LookupComponent testtype="legio" />);
     fireEvent.press(screen.getByTestId("lookup-area"));
     expect(dismissSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the tap-outside area out of the accessibility tree", () => {
+    render(<LookupComponent testtype="quanti" />);
+    expect(screen.getByTestId("lookup-area").props.accessible).toBe(false);
+  });
+
+  it("has no Done bar on Android, whose number pad has its own", () => {
+    jest.replaceProperty(Platform, "OS", "android");
+    render(<LookupComponent testtype="quanti" />);
+    expect(screen.queryByTestId("keyboard-done")).toBeNull();
+    expect(screen.getByTestId("qt-input").props.inputAccessoryViewID).toBeUndefined();
   });
 });
 
