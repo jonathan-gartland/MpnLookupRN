@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: Back is pinned to the bottom on every screen
+---
+# Back sits outside the scrolling content, above the safe-area inset, so it must be
+# tappable without scrolling. If it is clipped by the screen edge again, tapping it
+# here misses and the home screen never comes back.
+- runFlow: ../subflows/launch-clean.yaml
+- tapOn:
+    id: qt-button
+- assertVisible:
+    id: back-button
+- tapOn:
+    id: back-button
+- assertVisible:
+    id: qt-button
+- tapOn:
+    id: qt2k-button
+- assertVisible:
+    id: back-button
+- tapOn:
+    id: back-button
+- assertVisible:
+    id: qt2k-button
+- tapOn:
+    id: qtl-button
+- assertVisible:
+    id: back-button
+- tapOn:
+    id: back-button
+- assertVisible:
+    id: qtl-button
+- tapOn:
+    id: about-button
+- assertVisible:
+    id: back-button
+- tapOn:
+    id: back-button
+- assertVisible:
+    id: about-button

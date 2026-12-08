@@ -1,6 +1,6 @@
 import React from 'react';
 import '@testing-library/jest-dom';
-import { render, screen, fireEvent } from '@testing-library/react-native';
+import { render, screen, fireEvent, within } from '@testing-library/react-native';
 
 import ButtonView from '@/components/button-view';
 import { Text, TouchableOpacity } from 'react-native';
@@ -63,5 +63,40 @@ describe('Home', () => {
   it("clicks the Legiolert button and verifies Have Fun! text", async () => {
     fireEvent.press(screen.getByText("Legiolert"));
     expect(await screen.findByText(/Legiolert MPN/i)).toBeOnTheScreen();
+  });
+});
+
+describe('Back navigation', () => {
+  const HOME_BUTTONS = ['qt-button', 'qt2k-button', 'qtl-button', 'about-button'];
+
+  it('has no Back button on the home screen', () => {
+    render(<ButtonView />);
+    expect(screen.queryByTestId('back-button')).toBeNull();
+  });
+
+  it.each([
+    ['qt-button', 'QuantiTray® MPN'],
+    ['qt2k-button', 'QuantiTray2000® MPN'],
+    ['qtl-button', 'Legiolert MPN'],
+    ['about-button', 'How to use the App'],
+  ])('%s opens its screen, and Back returns home', (button, heading) => {
+    render(<ButtonView />);
+    fireEvent.press(screen.getByTestId(button));
+    expect(screen.getByText(heading)).toBeOnTheScreen();
+    expect(screen.queryByTestId('qt-button')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('back-button'));
+    expect(screen.queryByText(heading)).toBeNull();
+    for (const id of HOME_BUTTONS)
+      expect(screen.getByTestId(id)).toBeOnTheScreen();
+  });
+
+  it('keeps Back outside the scrolling content so it stays pinned', () => {
+    render(<ButtonView />);
+    fireEvent.press(screen.getByTestId('about-button'));
+    expect(screen.getByTestId('back-button')).toBeOnTheScreen();
+    expect(
+      within(screen.getByTestId('screen-content')).queryByTestId('back-button'),
+    ).toBeNull();
   });
 });

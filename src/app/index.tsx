@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { SafeAreaView, ScrollView, useColorScheme } from 'react-native';
+import { useColorScheme } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ButtonView from '@/components/button-view';
 
@@ -9,18 +10,17 @@ const BACKGROUND = { dark: '#222', light: '#F3F3F3' };
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? BACKGROUND.dark : BACKGROUND.light,
-  };
-
+  // Android 16 draws edge-to-edge, so the real insets keep content clear of the
+  // status bar, notch and navigation bar on both platforms. Expo Router provides
+  // the SafeAreaProvider.
   return (
-    <SafeAreaView style={backgroundStyle}>
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}
-      >
-        <ButtonView />
-      </ScrollView>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: isDarkMode ? BACKGROUND.dark : BACKGROUND.light,
+      }}
+    >
+      <ButtonView />
     </SafeAreaView>
   );
 }
