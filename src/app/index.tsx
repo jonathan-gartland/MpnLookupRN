@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useColorScheme } from 'react-native';
+import { KeyboardToolbar } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ButtonView from '@/components/button-view';
@@ -13,15 +14,22 @@ function App(): React.JSX.Element {
   // Android 16 draws edge-to-edge, so the real insets keep content clear of the
   // status bar, notch and navigation bar on both platforms. Expo Router provides
   // the SafeAreaProvider.
+  // One toolbar above the keyboard for every input: Done closes the number pad, which has no
+  // return key on iOS, and the arrows move between inputs. It sits outside SafeAreaView because it
+  // positions itself from the bottom of the screen; inside, the bottom inset lifted it off the
+  // keyboard and left it partly on screen while hidden.
   return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-        backgroundColor: isDarkMode ? BACKGROUND.dark : BACKGROUND.light,
-      }}
-    >
-      <ButtonView />
-    </SafeAreaView>
+    <>
+      <SafeAreaView
+        style={{
+          flex: 1,
+          backgroundColor: isDarkMode ? BACKGROUND.dark : BACKGROUND.light,
+        }}
+      >
+        <ButtonView />
+      </SafeAreaView>
+      <KeyboardToolbar />
+    </>
   );
 }
 

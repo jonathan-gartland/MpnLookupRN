@@ -4,7 +4,9 @@ name: Screenshot every screen for layout review
 # Kept outside .maestro/flows so the e2e suite (config.yaml: flows/*) doesn't run it.
 ---
 - runFlow: ../subflows/launch-clean.yaml
-# At the largest text sizes the content sits below the header, so scroll to each input like a user would
+# At the largest text sizes the content sits below the header, so scroll to each element like a user
+# would. centerElement: without it, Maestro counts an input cut off by the ScrollView's edge as visible
+# and taps its hidden centre.
 - takeScreenshot: 01-home
 
 # QuantiTray: empty, then with a result (25 positive wells)
@@ -16,6 +18,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: qt-input
+    centerElement: true
 - tapOn:
     id: qt-input
 - eraseText
@@ -25,6 +28,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: qt-mpn-number
+    centerElement: true
 # Check the values too: a missed tap can type into the wrong field and still show a result
 - assertVisible: 'MPN: 34\.4'
 - takeScreenshot: 04-quantitray-result
@@ -37,6 +41,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: qt2k-large
+    centerElement: true
 - tapOn:
     id: qt2k-large
 - eraseText
@@ -44,6 +49,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: qt2k-small
+    centerElement: true
 - tapOn:
     id: qt2k-small
 - eraseText
@@ -52,6 +58,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: qt2k-mpn-number
+    centerElement: true
 - assertVisible: 'MPN: 38\.1'
 - takeScreenshot: 05-quantitray2000-result
 - tapOn:
@@ -63,6 +70,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: legio-large
+    centerElement: true
 - tapOn:
     id: legio-large
 - eraseText
@@ -70,6 +78,7 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: legio-small
+    centerElement: true
 - tapOn:
     id: legio-small
 - eraseText
@@ -78,12 +87,17 @@ name: Screenshot every screen for layout review
 - scrollUntilVisible:
     element:
       id: legio-mpn-number
+    centerElement: true
 - assertVisible: 'MPN: 19\.4'
 - takeScreenshot: 06-legiolert-result
 - tapOn:
     id: back-button
 
 # About, top and scrolled to the end
+- scrollUntilVisible:
+    element:
+      id: about-button
+    centerElement: true
 - tapOn:
     id: about-button
 - assertVisible: How to use the App

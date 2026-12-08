@@ -1,23 +1,11 @@
 import type { TextInputProps } from 'react-native';
 import * as React from 'react';
 import { useState } from 'react';
-import {
-  InputAccessoryView,
-  Keyboard,
-  Platform,
-  Pressable,
-  StyleSheet,
-  TextInput,
-
-  View,
-} from 'react-native';
+import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { getMpn } from '@/util/mpn.lookup';
 
 import { HEADING_MAX_FONT_SCALE, Text, TEXT_COLOR } from './themed-text';
-
-// The iOS number pad has no return key, so a "Done" bar above it closes the keyboard
-const KEYBOARD_DONE_ID = 'mpn-keyboard-done';
 
 type MyComponentProps = {
   testtype: string;
@@ -34,28 +22,9 @@ const NumberInput: React.FC<TextInputProps> = props => (
     className={TEXT_COLOR}
     keyboardType="numeric"
     selectTextOnFocus
-    inputAccessoryViewID={Platform.OS === 'ios' ? KEYBOARD_DONE_ID : undefined}
     {...props}
   />
 );
-
-const KeyboardDoneBar: React.FC = () =>
-  Platform.OS === 'ios'
-    ? (
-        <InputAccessoryView nativeID={KEYBOARD_DONE_ID}>
-          <View style={styles.doneBar}>
-            <Pressable
-              testID="keyboard-done"
-              accessibilityRole="button"
-              onPress={Keyboard.dismiss}
-              hitSlop={8}
-            >
-              <Text style={styles.doneText}>Done</Text>
-            </Pressable>
-          </View>
-        </InputAccessoryView>
-      )
-    : null;
 
 const Heading: React.FC<HeadingProps> = ({ title }) => {
   return (
@@ -218,7 +187,6 @@ const LookupComponent: React.FC<MyComponentProps> = ({ testtype }) => {
       {testtype === 'quanti' && <QtDiv testtype="quanti" />}
       {testtype === 'quanti2k' && <Qt2kDiv testtype="quanti2k" />}
       {testtype === 'legio' && <QtLDiv testtype="legio" />}
-      <KeyboardDoneBar />
     </Pressable>
   );
 };
@@ -291,20 +259,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginHorizontal: 24,
-  },
-  doneBar: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    backgroundColor: '#f1f1f1',
-    borderTopColor: '#ccc',
-    borderTopWidth: StyleSheet.hairlineWidth,
-  },
-  doneText: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: '#007aff',
   },
 });
 

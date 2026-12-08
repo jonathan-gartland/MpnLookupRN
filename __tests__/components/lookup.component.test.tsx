@@ -1,7 +1,7 @@
 import React from "react";
 import "@testing-library/jest-dom";
 import { render, screen, fireEvent } from "@testing-library/react-native";
-import { Keyboard, Platform } from "react-native";
+import { Keyboard } from "react-native";
 import LookupComponent from "@/components/lookup-component";
 
 describe("LookupComponent", () => {
@@ -83,7 +83,7 @@ describe("LookupComponent keyboard handling", () => {
   });
 
   afterEach(() => {
-    // Restores the Keyboard.dismiss spy and any replaced Platform.OS
+    // Restores the Keyboard.dismiss spy
     jest.restoreAllMocks();
   });
 
@@ -92,15 +92,6 @@ describe("LookupComponent keyboard handling", () => {
     for (const id of ["qt2k-large", "qt2k-small"]) {
       expect(screen.getByTestId(id).props.selectTextOnFocus).toBe(true);
     }
-  });
-
-  it("shows a Done bar above the iOS number pad that closes the keyboard", () => {
-    render(<LookupComponent testtype="quanti" />);
-    expect(screen.getByTestId("qt-input").props.inputAccessoryViewID).toBe(
-      "mpn-keyboard-done"
-    );
-    fireEvent.press(screen.getByTestId("keyboard-done"));
-    expect(dismissSpy).toHaveBeenCalledTimes(1);
   });
 
   it("closes the keyboard when tapping outside the inputs", () => {
@@ -112,13 +103,6 @@ describe("LookupComponent keyboard handling", () => {
   it("keeps the tap-outside area out of the accessibility tree", () => {
     render(<LookupComponent testtype="quanti" />);
     expect(screen.getByTestId("lookup-area").props.accessible).toBe(false);
-  });
-
-  it("has no Done bar on Android, whose number pad has its own", () => {
-    jest.replaceProperty(Platform, "OS", "android");
-    render(<LookupComponent testtype="quanti" />);
-    expect(screen.queryByTestId("keyboard-done")).toBeNull();
-    expect(screen.getByTestId("qt-input").props.inputAccessoryViewID).toBeUndefined();
   });
 });
 

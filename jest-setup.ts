@@ -105,3 +105,14 @@ for (const name of [
   // eslint-disable-next-line ts/no-unused-expressions
   (globalThis as Record<string, unknown>)[name];
 }
+
+// react-native-keyboard-controller ships a Jest mock; give its toolbar the real component's testID
+jest.mock('react-native-keyboard-controller', () => {
+  const React = jest.requireActual('react');
+  const { View } = jest.requireActual('react-native');
+  const mock = jest.requireActual('react-native-keyboard-controller/jest');
+  return {
+    ...mock,
+    KeyboardToolbar: (props: object) => React.createElement(View, { ...props, testID: 'keyboard.toolbar' }),
+  };
+});
