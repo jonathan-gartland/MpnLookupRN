@@ -1,3 +1,4 @@
+import { StatusBar } from 'expo-status-bar';
 import * as React from 'react';
 import { useColorScheme } from 'react-native';
 import { KeyboardToolbar } from 'react-native-keyboard-controller';
@@ -29,6 +30,9 @@ function App(): React.JSX.Element {
         <ButtonView />
       </SafeAreaView>
       <KeyboardToolbar />
+      {/* Dark icons on the light background and light icons on the dark one. Without it, Android
+          drew light icons on the light background. */}
+      <StatusBar style="auto" />
     </>
   );
 }
