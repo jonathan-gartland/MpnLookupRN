@@ -14,6 +14,8 @@ export default {
     'src/util/**/*.ts',
     'src/components/**/*.tsx',
   ],
+  // Don't copy generated native projects into the sandbox (Pods hold files copyfile can't handle)
+  ignorePatterns: ['/ios', '/android'],
   plugins: ['@stryker-mutator/jest-runner', './scripts/stryker-ignore-styles.mjs'],
   ignorers: ['styles'],
   // Only strip type checks from TS: Stryker's Babel 8 can't load babel-preset-expo for .js files

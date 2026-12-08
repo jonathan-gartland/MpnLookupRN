@@ -33,10 +33,6 @@ name: QuantiTray lookup shows MPN and confidence range
       - assertNotVisible:
           id: keyboard-done
       - assertVisible: 'MPN: 11\.1'
-- scrollUntilVisible:
-    element:
-      id: back-button
-    direction: DOWN
 - tapOn:
     id: back-button
 - assertVisible:
