@@ -3,7 +3,7 @@ import '@testing-library/jest-dom';
 import { render, screen, fireEvent, within } from '@testing-library/react-native';
 
 import ButtonView from '@/components/button-view';
-import { Text, TouchableOpacity } from 'react-native';
+import { Linking, Text, TouchableOpacity } from 'react-native';
 
 describe('Home', () => {
 
@@ -89,6 +89,27 @@ describe('Back navigation', () => {
     expect(screen.queryByText(heading)).toBeNull();
     for (const id of HOME_BUTTONS)
       expect(screen.getByTestId(id)).toBeOnTheScreen();
+  });
+
+  it('shows the lookup inputs only on the test screens', () => {
+    render(<ButtonView />);
+    expect(screen.queryByTestId('lookup-area')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('about-button'));
+    expect(screen.queryByTestId('lookup-area')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('back-button'));
+    fireEvent.press(screen.getByTestId('qt-button'));
+    expect(screen.getByTestId('lookup-area')).toBeOnTheScreen();
+  });
+
+  it('opens the mpn-lookup package page from About', () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    render(<ButtonView />);
+    fireEvent.press(screen.getByTestId('about-button'));
+    fireEvent.press(screen.getByText('click here for more info'));
+    expect(openURL).toHaveBeenCalledWith('https://www.npmjs.com/package/mpn-lookup');
+    openURL.mockRestore();
   });
 
   it('keeps Back outside the scrolling content so it stays pinned', () => {
