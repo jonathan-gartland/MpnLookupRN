@@ -3,7 +3,7 @@
 
 # ✍️ Description:
 # This action is used to run eslint checks
-# Runs on pull requests and pushes to  the main/master branches
+# Runs on every pull request (any base branch) and on pushes to the main/master branches
 # Based on the event type:
 #   - On pull requests, reviewdog annotates the changed lines with ESLint findings (advisory).
 #   - On pull requests and pushes, `pnpm run lint` fails the check on any ESLint error.
@@ -15,8 +15,8 @@ name: Lint TS (eslint, prettier)
 on:
   push:
     branches: [main, master]
+  # Every PR, whatever its base, so stacked PRs are checked too
   pull_request:
-    branches: [main, master]
 
 jobs:
   lint:
