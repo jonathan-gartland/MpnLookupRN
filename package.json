@@ -39,7 +39,8 @@
     "test:watch": "pnpm run test --watch",
     "install-maestro": "curl -Ls 'https://get.maestro.mobile.dev' | bash",
     "e2e-test": "maestro test .maestro/ -e APP_ID=com.obytes.development",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test:mutation": "stryker run"
   },
   "dependencies": {
     "@expo/metro-runtime": "^57.0.18",
@@ -99,6 +100,8 @@
     "@dev-plugins/react-query": "^0.4.0",
     "@eslint-react/eslint-plugin": "^2.7.2",
     "@expo/config": "~57.0.11",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/jest-runner": "^10.1.1",
     "@testing-library/jest-dom": "^6.5.0",
     "@testing-library/react-native": "^12.7.2",
     "@types/i18n-js": "^3.8.9",

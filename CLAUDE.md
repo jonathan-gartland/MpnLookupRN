@@ -47,6 +47,7 @@ pnpm lint:fix              # ESLint auto-fix, including formatting
 pnpm type-check            # tsc --noEmit
 pnpm test                  # Jest
 pnpm check-all             # lint + type-check + translations lint + test
+pnpm test:mutation         # Stryker mutation testing (report in reports/mutation/)
 maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a running emulator/simulator
 ```
 
@@ -71,6 +72,8 @@ maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a runn
 ## Testing
 
 - Every behavior change gets a Jest test. `__tests__/mpn.lookup.test.ts` holds the reference values.
+- `pnpm test:mutation` (Stryker) checks that the tests catch changes to `src/util` and `src/components`.
+  A surviving mutant is a missing assertion. Styles are skipped (`scripts/stryker-ignore-styles.mjs`).
 - UI flows a user can see get a Maestro flow in `.maestro/flows/`. Select elements by `testID`;
   add a `testID` to the component if one is missing. Start each flow with
   `- runFlow: ../subflows/launch-clean.yaml` (not a bare `launchApp`): it retries the clean launch,

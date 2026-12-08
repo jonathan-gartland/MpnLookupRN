@@ -29,3 +29,7 @@ expo-env.d.ts
 
 # Local upgrade plan (backed up in ~/.claude/plans/)
 UPGRADE_PLAN.md
+
+# Stryker mutation testing output
+/reports/mutation/
+.stryker-tmp/
