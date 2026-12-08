@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react-native';
+import { StatusBar } from 'expo-status-bar';
 import * as React from 'react';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,5 +22,14 @@ describe('App', () => {
     expect(within(safeArea).getByTestId('screen-content')).toBeOnTheScreen();
     expect(within(safeArea).queryByTestId('keyboard.toolbar')).toBeNull();
     expect(screen.getByTestId('mpnl-title')).toBeOnTheScreen();
+  });
+
+  it('sets the status bar icons to follow the light/dark theme', () => {
+    render(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <App />
+      </SafeAreaProvider>,
+    );
+    expect(screen.UNSAFE_getByType(StatusBar).props.style).toBe('auto');
   });
 });
