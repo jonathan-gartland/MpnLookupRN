@@ -16,6 +16,8 @@ export default {
   ],
   plugins: ['@stryker-mutator/jest-runner', './scripts/stryker-ignore-styles.mjs'],
   ignorers: ['styles'],
+  // Only strip type checks from TS: Stryker's Babel 8 can't load babel-preset-expo for .js files
+  disableTypeChecks: '{src,__tests__}/**/*.{ts,tsx}',
   coverageAnalysis: 'perTest',
   reporters: ['html', 'json', 'clear-text', 'progress'],
   htmlReporter: { fileName: 'reports/mutation/mutation.html' },

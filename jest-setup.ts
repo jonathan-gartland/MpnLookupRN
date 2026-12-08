@@ -87,3 +87,21 @@ jest.mock('react-native-mmkv', () => ({
 global.window = {};
 // @ts-expect-error
 global.window = global;
+
+// Expo installs these globals lazily (expo/src/winter/runtime.native.ts). Load them
+// during setup: otherwise a teardown that reads every global (Stryker's coverage
+// environment does) loads them after the test scope closes, and Jest 30 throws
+// "You are trying to `require` a file outside of the scope of the test code".
+for (const name of [
+  'TextDecoderStream',
+  'TextEncoderStream',
+  'URL',
+  'URLSearchParams',
+  'DOMException',
+  '__ExpoImportMetaRegistry',
+  'structuredClone',
+  'fetch',
+]) {
+  // eslint-disable-next-line ts/no-unused-expressions
+  (globalThis as Record<string, unknown>)[name];
+}
