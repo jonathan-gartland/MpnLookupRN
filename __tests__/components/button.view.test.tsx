@@ -145,4 +145,10 @@ describe('Back navigation', () => {
     expect(screen.getByText('QuantiTray® MPN')).toHaveProp('maxFontSizeMultiplier', HEADING_MAX_FONT_SCALE);
     expect(screen.getByText('Positive Wells')).toHaveProp('maxFontSizeMultiplier', HEADING_MAX_FONT_SCALE);
   });
+
+  it('keeps a focused input clear of the keyboard', () => {
+    render(<ButtonView />);
+    expect(screen.getByTestId('screen-content')).toHaveProp('bottomOffset', 24);
+    expect(screen.getByTestId('screen-content')).toHaveProp('keyboardShouldPersistTaps', 'handled');
+  });
 });

@@ -1,6 +1,7 @@
 import * as Sentry from '@sentry/react-native';
 import { Slot } from 'expo-router';
 import * as React from 'react';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import '../global.css';
 
 Sentry.init({
@@ -19,8 +20,13 @@ Sentry.init({
   // spotlight: __DEV__,
 });
 
+// KeyboardProvider tracks the keyboard for KeyboardAwareScrollView and KeyboardToolbar (button-view.tsx)
 function RootLayout() {
-  return <Slot />;
+  return (
+    <KeyboardProvider>
+      <Slot />
+    </KeyboardProvider>
+  );
 }
 
 export default Sentry.wrap(RootLayout);

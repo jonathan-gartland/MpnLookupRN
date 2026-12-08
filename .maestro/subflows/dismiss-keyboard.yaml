@@ -1,16 +1,20 @@
 appId: ${APP_ID}
 name: Close the number keyboard
-# iOS: the "Done" bar above the number pad (lookup-component.tsx). Android: Back closes the keyboard.
-# Tapping a label outside the inputs also works, but only while that label is on screen.
+# Done on the keyboard toolbar (react-native-keyboard-controller's KeyboardToolbar in src/app/index.tsx).
 ---
 - runFlow:
     when:
-      platform: iOS
+      visible:
+        id: keyboard.toolbar.done
     commands:
       - tapOn:
-          id: keyboard-done
+          id: keyboard.toolbar.done
+# iPad shows the number pad as a floating popover with no toolbar. While it's open, a full-screen
+# dismiss region hides the app's elements; tapping it (outside the popover) closes the keyboard.
 - runFlow:
     when:
-      platform: Android
+      visible:
+        id: PopoverDismissRegion
     commands:
-      - pressKey: Back
+      - tapOn:
+          id: PopoverDismissRegion

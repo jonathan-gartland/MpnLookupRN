@@ -124,6 +124,10 @@ maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a runn
 - If a native package fails to compile with the iOS 27 SDK, patch it with `pnpm patch`
   (`patchedDependencies`) and drop the patch once an upgrade brings a fixed version.
 - Maestro on iOS can't match `id` and `text` in one selector (React Native nests the text in a
-  child element). Assert them separately. Don't use `hideKeyboard`; tap outside the inputs instead.
+  child element). Assert them separately. Don't use `hideKeyboard`; close the keyboard with
+  `.maestro/subflows/dismiss-keyboard.yaml` (the toolbar's `keyboard.toolbar.done`, or on iPad, whose
+  number pad is a floating popover with no toolbar, the full-screen `PopoverDismissRegion`).
+- Maestro's `scrollUntilVisible` counts an element cut off by a ScrollView's edge as visible and then
+  taps its hidden centre. Use `centerElement: true` before tapping.
 - Hermes has no `Intl.PluralRules`, so i18next falls back to English-style `one`/`other` plurals.
   No translation uses plurals today; add an `Intl.PluralRules` polyfill before adding Arabic ones.
