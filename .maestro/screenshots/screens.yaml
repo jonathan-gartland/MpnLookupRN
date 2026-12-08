@@ -1,0 +1,76 @@
+appId: ${APP_ID}
+name: Screenshot every screen for layout review
+# Run by scripts/screenshot-matrix.sh, which sets --test-output-dir to a folder per device and variant.
+# Kept outside .maestro/flows so the e2e suite (config.yaml: flows/*) doesn't run it.
+---
+- runFlow: ../subflows/launch-clean.yaml
+- takeScreenshot: 01-home
+
+# QuantiTray: empty, then with a result (25 positive wells)
+- tapOn:
+    id: qt-button
+- assertVisible:
+    id: back-button
+- takeScreenshot: 02-quantitray
+- tapOn:
+    id: qt-input
+- eraseText
+- inputText: '25'
+- takeScreenshot: 03-quantitray-keyboard
+# Tap outside the inputs to close the keyboard (works on iOS and Android)
+- tapOn: Positive Wells
+- assertVisible:
+    id: qt-mpn-number
+# Check the values too: a missed tap can type into the wrong field and still show a result
+- assertVisible: 'MPN: 34\.4'
+- takeScreenshot: 04-quantitray-result
+- tapOn:
+    id: back-button
+
+# QuantiTray/2000 with a result (20 large, 10 small)
+- tapOn:
+    id: qt2k-button
+- tapOn:
+    id: qt2k-large
+- eraseText
+- inputText: '20'
+- tapOn:
+    id: qt2k-small
+- eraseText
+- inputText: '10'
+- tapOn: Positive Wells
+- assertVisible:
+    id: qt2k-mpn-number
+- assertVisible: 'MPN: 38\.1'
+- takeScreenshot: 05-quantitray2000-result
+- tapOn:
+    id: back-button
+
+# Legiolert with a result (5 large, 5 small)
+- tapOn:
+    id: qtl-button
+- tapOn:
+    id: legio-large
+- eraseText
+- inputText: '5'
+- tapOn:
+    id: legio-small
+- eraseText
+- inputText: '5'
+- tapOn: Positive Wells
+- assertVisible:
+    id: legio-mpn-number
+- assertVisible: 'MPN: 19\.4'
+- takeScreenshot: 06-legiolert-result
+- tapOn:
+    id: back-button
+
+# About, top and scrolled to the end
+- tapOn:
+    id: about-button
+- assertVisible: How to use the App
+- takeScreenshot: 07-about
+- scrollUntilVisible:
+    element: click here for more info
+    centerElement: true
+- takeScreenshot: 08-about-end

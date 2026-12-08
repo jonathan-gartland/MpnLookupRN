@@ -33,3 +33,6 @@ UPGRADE_PLAN.md
 # Stryker mutation testing output
 /reports/mutation/
 .stryker-tmp/
+
+# Screenshot matrix output (scripts/screenshot-matrix.sh)
+/screenshots/
