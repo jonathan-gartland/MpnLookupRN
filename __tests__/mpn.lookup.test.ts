@@ -26,4 +26,8 @@ describe("getMpn", () => {
       expect(result).toBeUndefined();
     }
   });
+
+  it("returns undefined for an unknown test type", () => {
+    expect(getMpn("colilert", { large: 10, small: 0 })).toBeUndefined();
+  });
 });
