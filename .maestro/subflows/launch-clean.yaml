@@ -4,11 +4,18 @@ appId: ${APP_ID}
 # On the Android CI emulator, clearing state removes the previous app window, and Android's
 # "Destroy timeout of remove-task" can fire just after the relaunch and kill the new process,
 # leaving the app on its splash screen. Retrying the launch gets past that race.
+# A system "isn't responding" dialog over the app is dismissed with Wait, and the launch retried.
 - retry:
     maxRetries: 2
     commands:
       - launchApp:
           clearState: true
+      # A slow emulator can show "<system app> isn't responding" over the app; let it carry on
+      - runFlow:
+          when:
+            visible: .*isn't responding.*
+          commands:
+            - tapOn: Wait
       - extendedWaitUntil:
           visible:
             id: mpnl-title

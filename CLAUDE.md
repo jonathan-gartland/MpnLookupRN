@@ -99,6 +99,11 @@ maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a runn
 - Every PR: lint, type-check, Jest (`lint-ts.yml`, `type-check.yml`, `test.yml`).
 - `e2e-android.yml`: builds a staging release APK and runs Maestro on a Linux x86_64 emulator.
   Runs on pushes to main and on PRs labeled `e2e-android`.
+- `main` is branch-protected: changes go through a PR, and Lint TS, Type Check and Tests (jest) must
+  pass (admins included). The e2e workflows are not required checks.
+- The CI emulator is slow enough that Android's own launcher or System UI can stop responding, and
+  its "isn't responding" dialog covers the app. `e2e-android.yml` sets `hide_error_dialogs`, and
+  `launch-clean.yaml` taps Wait if one still appears.
 - CI has no `.env.*` files, so `.github/actions/setup-jdk-generate-apk` supplies placeholder
   env values and sets `SENTRY_DISABLE_AUTO_UPLOAD=true`.
 

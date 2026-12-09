@@ -94,7 +94,10 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
+          # hide_error_dialogs: the slow CI emulator's own launcher/System UI can stop responding, and the
+          # "isn't responding" dialog then covers the app (every flow failed waiting for the home screen).
           script: |
+            adb shell settings put global hide_error_dialogs 1
             adb install ./android/app/build/outputs/apk/release/app-release.apk
             maestro test .maestro --env APP_ID=com.mpnlookuprn.staging --format junit --output maestro-report.xml --test-output-dir maestro-output
 
