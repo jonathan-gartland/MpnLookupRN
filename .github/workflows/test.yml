@@ -3,7 +3,7 @@
 
 # ✍️ Description:
 # This action is used to run unit tests
-# Runs on pull requests and pushes to  the main/master branches
+# Runs on every pull request (any base branch) and on pushes to the main/master branches
 # Based on the event type:
 #   - If it's a pull request, it will run the tests and post a comment with coverage details.
 #   - If it's a push to main/master, it will run the tests and add the check to the commit.
@@ -15,8 +15,8 @@ name: Tests (jest)
 on:
   push:
     branches: [main, master]
+  # Every PR, whatever its base, so stacked PRs are checked too
   pull_request:
-    branches: [main, master]
 
 jobs:
   test:
