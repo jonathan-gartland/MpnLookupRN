@@ -36,7 +36,8 @@ and they are removed whenever they get in the way.
 
 - [React Native environment](https://reactnative.dev/docs/set-up-your-environment): Xcode with an iOS
   simulator, Android Studio with JDK 17 and an API 34+ emulator
-- Node 22 (the version CI uses), with `corepack enable` so the pinned pnpm version is used
+- Node 26, the current LTS (`.nvmrc`; `nvm use` picks it up), and pnpm 9 (`npm install -g pnpm@9`).
+  Node 25 and later no longer include Corepack, so install pnpm with npm
 - [Maestro](https://maestro.mobile.dev) 2.12.1 for the end-to-end flows
 
 `env.js` validates the build environment. Without a `.env.development` file it needs `API_URL`,

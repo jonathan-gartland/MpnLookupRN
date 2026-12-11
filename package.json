@@ -137,6 +137,9 @@
     "url": "git+https://github.com/user/repo-name.git"
   },
   "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": "^26.0.0"
+  },
   "expo": {
     "doctor": {
       "reactNativeDirectoryCheck": {

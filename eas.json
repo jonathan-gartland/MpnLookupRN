@@ -8,6 +8,7 @@
       "distribution": "store",
       "autoIncrement": true,
       "pnpm": "9.12.3",
+      "node": "26.15.0",
       "ios": {
         "image": "latest"
       },
@@ -29,6 +30,7 @@
     "staging": {
       "distribution": "internal",
       "pnpm": "9.12.3",
+      "node": "26.15.0",
       "ios": {
         "image": "latest"
       },
@@ -46,6 +48,7 @@
       "developmentClient": true,
       "distribution": "internal",
       "pnpm": "9.12.3",
+      "node": "26.15.0",
       "ios": {
         "image": "latest"
       },
@@ -59,6 +62,7 @@
     },
     "simulator": {
       "pnpm": "9.12.3",
+      "node": "26.15.0",
       "ios": {
         "simulator": true,
         "image": "latest"

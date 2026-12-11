@@ -59,9 +59,10 @@ maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a runn
 
 ## Setup
 
-- **Tools:** Node 22 (same as CI), Xcode with an iOS simulator runtime, CocoaPods, Android Studio
-  with JDK 17 and an API 34+ emulator. Run `corepack enable` so the `packageManager` pnpm version
-  is used.
+- **Tools:** Node 26, the current LTS, from `.nvmrc` (`nvm use`), Xcode with an iOS simulator runtime,
+  CocoaPods, Android Studio with JDK 17 and an API 34+ emulator. Node 25+ doesn't ship Corepack:
+  install pnpm with `npm install -g pnpm@9`. The Node version is pinned in `.nvmrc` (CI reads it),
+  `package.json` `engines` and each `eas.json` build profile (`node`); change all three together.
 - **Env files:** `.env.development` and `.env.local` are not in git and must never be committed
   (`.env.local` holds tokens). `env.js` requires `API_URL`, `VAR_NUMBER`, `VAR_BOOL` and
   `SECRET_KEY`. Placeholder values like the ones CI uses are enough to build and run.
