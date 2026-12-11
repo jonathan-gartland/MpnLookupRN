@@ -1,6 +1,3 @@
-/* eslint-disable ts/ban-ts-comment */
-/* eslint-disable no-restricted-globals */
-
 // Testing Library 13 registers its Jest matchers automatically on import (no extend-expect).
 
 // Reanimated 4.5 / worklets 0.10 need their native module at import time, which Jest
@@ -53,40 +50,6 @@ jest.mock('react-native-reanimated', () => {
     Keyframe: jest.fn(),
   };
 });
-
-// Mock react-native-mmkv (v4 runs on Nitro Modules, which have no native side in Jest).
-// Same mock as the Obytes v9 template.
-jest.mock('react-native-mmkv', () => ({
-  MMKV: jest.fn(() => ({
-    set: jest.fn(),
-    getString: jest.fn(),
-    getNumber: jest.fn(),
-    getBoolean: jest.fn(),
-    delete: jest.fn(),
-    clearAll: jest.fn(),
-    getAllKeys: jest.fn(() => []),
-  })),
-  useMMKVString: jest.fn((_key: string) => [undefined, jest.fn()]),
-  useMMKVNumber: jest.fn((_key: string) => [undefined, jest.fn()]),
-  useMMKVBoolean: jest.fn((_key: string) => [undefined, jest.fn()]),
-  useMMKVObject: jest.fn((_key: string) => [undefined, jest.fn()]),
-  createMMKV: jest.fn(() => ({
-    set: jest.fn(),
-    getString: jest.fn(),
-    getNumber: jest.fn(),
-    getBoolean: jest.fn(),
-    remove: jest.fn(),
-    delete: jest.fn(),
-    clearAll: jest.fn(),
-    getAllKeys: jest.fn(() => []),
-  })),
-}));
-
-// react-hook form setup for testing
-// @ts-expect-error
-global.window = {};
-// @ts-expect-error
-global.window = global;
 
 // Expo installs these globals lazily (expo/src/winter/runtime.native.ts). Load them
 // during setup: otherwise a teardown that reads every global (Stryker's coverage

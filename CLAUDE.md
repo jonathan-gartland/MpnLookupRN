@@ -18,8 +18,7 @@ target. Keep changes small and one concern per PR.
 - Reanimated 4.7 + react-native-worklets 0.13 (`babel-preset-expo` adds the worklets Babel plugin;
   both are mocked in `jest-setup.ts`). Android release builds use R8 minification (SDK 58 default).
 - TypeScript 6 (no `baseUrl`; aliases are in `paths`), Uniwind + Tailwind 4 (theme in `src/global.css`; `uniwind-types.d.ts` is generated
-  by Metro, commit it as generated), Zustand 5, Zod 4, i18next 25, React Query, MMKV 4.3 (Nitro Modules 0.37;
-  mocked in `jest-setup.ts`; 4.1 failed Android builds under AGP 9 with a duplicate `com.tencent.mmkv` namespace)
+  by Metro, commit it as generated), Zod 4 (build env validation in `env.js`)
 - Sentry (`@sentry/react-native` 8.28, the version Expo SDK 58 supports; let `npx expo install --fix` pick it).
   Optional for this app. Local release builds need `SENTRY_DISABLE_AUTO_UPLOAD=true`, as in CI
 - Jest 30 + React Native Testing Library 13 (matchers register on import; no `extend-expect`), Maestro
@@ -32,8 +31,7 @@ target. Keep changes small and one concern per PR.
 src/app/            Expo Router routes. _layout.tsx initializes Sentry; index.tsx is the only screen
 src/components/     App UI: button-view.tsx (home + navigation), lookup-component.tsx (inputs + results)
 src/util/           MPN lookup logic
-src/ui/, src/core/  Obytes starter UI kit and helpers (mostly unused by the app today)
-__tests__/          Unit tests for the app code (src/ui/*.test.tsx cover the starter UI kit)
+__tests__/          Unit tests for the app code
 .maestro/flows/     Maestro end-to-end flows (use the testIDs in src/components)
 plugins/            Local Expo config plugins
 env.js              Build/client env validation (zod). Bundle IDs get a .<APP_ENV> suffix except production
@@ -52,7 +50,7 @@ pnpm lint                  # ESLint (also enforces formatting)
 pnpm lint:fix              # ESLint auto-fix, including formatting
 pnpm type-check            # tsc --noEmit
 pnpm test                  # Jest
-pnpm check-all             # lint + type-check + translations lint + test
+pnpm check-all             # lint + type-check + test
 pnpm test:mutation         # Stryker mutation testing (report in reports/mutation/)
 maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a running emulator/simulator
 ```
@@ -113,8 +111,8 @@ maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a runn
   Obytes v9 template. There is no Prettier; run `pnpm lint:fix` instead.
 - Conventional Commits (commitlint), e.g. `feat:`, `fix:`, `chore:`, `ci:`, `test:`.
 - No direct commits to main; the pre-commit hook blocks it and runs type-check, lint-staged and Jest.
-- Follow Expo's current docs and upgrade guides for new features and SDK upgrades. When the starter
-  code in `src/ui/` or `src/core/` gets in the way, change or remove it rather than working around it.
+- Follow Expo's current docs and upgrade guides for new features and SDK upgrades. The Obytes UI kit,
+  helpers and i18n setup were removed as unused; add a dependency only when the app uses it.
 
 ## Known local-environment issues
 
@@ -134,5 +132,3 @@ maestro test .maestro --env APP_ID=com.mpnlookuprn.development   # E2E on a runn
   number pad is a floating popover with no toolbar, the full-screen `PopoverDismissRegion`).
 - Maestro's `scrollUntilVisible` counts an element cut off by a ScrollView's edge as visible and then
   taps its hidden centre. Use `centerElement: true` before tapping.
-- Hermes has no `Intl.PluralRules`, so i18next falls back to English-style `one`/`other` plurals.
-  No translation uses plurals today; add an `Intl.PluralRules` polyfill before adding Arabic ones.
