@@ -21,7 +21,7 @@ name: QuantiTray lookup shows MPN and confidence range
 - assertVisible: 'MPN: 11\.1'
 - assertVisible: 'Low: 6\.1'
 - assertVisible: 'High: 20\.5'
-# iOS: the number pad has no return key, so the Done bar above it closes the keyboard
+# iOS: the number pad has no return key, so Done on the keyboard toolbar closes the keyboard
 - runFlow:
     when:
       platform: iOS
@@ -29,9 +29,9 @@ name: QuantiTray lookup shows MPN and confidence range
       - tapOn:
           id: qt-input
       - tapOn:
-          id: keyboard-done
+          id: keyboard.toolbar.done
       - assertNotVisible:
-          id: keyboard-done
+          id: keyboard.toolbar.done
       - assertVisible: 'MPN: 11\.1'
 - tapOn:
     id: back-button
