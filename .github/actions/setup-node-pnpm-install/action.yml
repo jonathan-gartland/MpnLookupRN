@@ -5,7 +5,8 @@
 # ✍️ Description:
 # This is a composite action, which means it can be used in other actions.
 # It is used in almost all workflows to set up the environment and install dependencies.
-# Updating  the package manager or Node version here will be reflected in all workflows.
+# The Node version comes from .nvmrc (the current Node LTS) and pnpm's from package.json `packageManager`,
+# so CI, local machines and EAS builds use the same versions.
 
 # 👀 Example usage:
 #       - name : 📦 Setup Node + PNPM + install deps
@@ -21,7 +22,7 @@ runs:
         run_install: false
     - uses: actions/setup-node@v4
       with:
-        node-version: 22
+        node-version-file: .nvmrc
         cache: pnpm
 
     - name: 📦 Install Project Dependencies
