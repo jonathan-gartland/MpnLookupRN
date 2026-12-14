@@ -29,8 +29,9 @@ current Expo and React Native guidance instead, and is ahead of the template (Ob
 | Xcode 27 / iOS 27 SDK | No workarounds | Config plugins for the pod deployment target and the fmt C++17 build |
 | Errors | None | Sentry (optional) |
 
-The starter's UI kit and helpers are still in `src/ui/` and `src/core/`. The app uses little of them,
-and they are removed whenever they get in the way.
+The starter's UI kit, helpers, i18n setup and the packages only they used (React Query, MMKV,
+Zustand, react-hook-form and others) have been removed: the app is three small components and the
+lookup logic.
 
 ## Requirements
 

@@ -70,10 +70,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         fonts: ['./assets/fonts/Inter.ttf'],
       },
     ],
-    'expo-localization',
     'expo-router',
     ['app-icon-badge', appIconBadgeConfig],
-    'expo-image',
     'expo-status-bar',
     [
       '@sentry/react-native/expo',
